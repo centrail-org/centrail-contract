@@ -3,7 +3,9 @@
 // only once the install has answered the scope question.
 
 export type Surface = "claude-code" | "copilot-cli" | "codex" | "pi" | "gemini-cli";
-export type Capability = "repo" | "match" | "usage-extras" | "patch-id" | "billing-route";
+export type Capability =
+  | "repo" | "match" | "usage-extras" | "patch-id" | "billing-route"
+  | "moved-from" | "pr-number" | "folder-folds";
 export type BillingProvider =
   | "anthropic" | "openai" | "google" | "openrouter" | "amazon-bedrock"
   | "google-vertex" | "azure" | "openai-codex" | "github-copilot" | "unknown";
@@ -68,6 +70,8 @@ export type Repo = {
   name: string;
   /** capability "repo" */
   key?: RepoKey;
+  /** capabilities "repo" and "moved-from" */
+  movedFrom?: RepoKey;
   totalLoc: number | null;
   fileCount: number;
 };
@@ -108,9 +112,13 @@ export type FateRow = {
   patchId?: ObjectId;
   /** capability "patch-id" */
   branchPatchId?: ObjectId;
+  /** capability "pr-number", shipped commits only */
+  pullRequest?: number;
 };
 
 export type FatesFacts = { machineId: InstallId; complete: boolean };
+
+export type FolderFold = { from: RepoKey; to: RepoKey; label: string };
 
 export type AttributeBody = {
   repos: Repo[];
@@ -118,6 +126,8 @@ export type AttributeBody = {
   fates?: FateRow[];
   /** capability "repo" */
   facts?: FatesFacts;
+  /** capabilities "repo" and "folder-folds" */
+  folds?: FolderFold[];
 };
 
 export type PairBody = { hostname: "Centrail CLI"; installId?: InstallId };

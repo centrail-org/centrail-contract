@@ -5,6 +5,7 @@
 //      a repo key goes, a hostname where the install id goes, a commit
 //      message where a sha goes.
 import assert from "node:assert/strict";
+import examples from "../schema/examples.json" with { type: "json" };
 import { describe, it } from "node:test";
 import {
   validateAttributeBody,
@@ -79,6 +80,7 @@ const LOCATIONS = [
   ["attribute attributions[]", validateAttributeBody, attribution, (b) => b.attributions[0]],
   ["attribute fates[]", validateAttributeBody, fates, (b) => b.fates[0]],
   ["attribute facts", validateAttributeBody, fates, (b) => b.facts],
+  ["attribute folds[]", validateAttributeBody, () => clone(examples.folderFolds), (b) => b.folds[0]],
   ["pair body", validatePairBody, () => clone(load("pair")[1]), (b) => b],
   ["pair poll body", validatePairPollBody, () => clone(load("pair-poll")[0]), (b) => b],
   ["import body", validateImportBody, () => clone(load("import")[0]), (b) => b],

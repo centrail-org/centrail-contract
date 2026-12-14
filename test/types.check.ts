@@ -1,16 +1,31 @@
 // Compile-time pins for src/index.d.ts (npm run typecheck). Each literal is a
 // valid fixture's shape; each @ts-expect-error is a key the schema forbids.
+import schema from "../schema/wire.schema.json" with { type: "json" };
 import {
   validateAttributeBody,
   validateIngestBody,
   type AttributeBody,
   type FateRow,
+  type FolderFold,
+  type Repo,
   type ImportBody,
   type IngestBody,
   type IngestEvent,
   type PairBody,
   type ValidationResult,
 } from "centrail-contract";
+
+// A generated schema refresh cannot silently leave new keys out of the declarations.
+type Fields<K extends keyof (typeof schema)["$defs"]> =
+  (typeof schema)["$defs"][K] extends { properties: infer P } ? keyof P : never;
+type SameKeys<T, K> = [keyof T, K] extends [K, keyof T] ? true : false;
+export const keys: [
+  SameKeys<AttributeBody, Fields<"AttributeBody">>,
+  SameKeys<Repo, Fields<"Repo">>,
+  SameKeys<FateRow, Fields<"Fate">>,
+  SameKeys<FolderFold, Fields<"FolderFold">>,
+  SameKeys<IngestEvent, Fields<"IngestEvent">>,
+] = [true, true, true, true, true];
 
 const event = {
   externalId: "req_1",

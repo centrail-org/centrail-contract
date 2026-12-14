@@ -1,0 +1,3 @@
+# Keep mirrored bytes stable in checkouts that enable CRLF conversion.
+/LICENSE text eol=lf
+/schema/* text eol=lf

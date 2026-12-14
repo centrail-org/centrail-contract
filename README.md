@@ -1,15 +1,21 @@
 # centrail-contract
 
-This package is the wire contract of the [Centrail](https://centrail.org) CLI.
-It is the **complete list of what the CLI may send** to a Centrail server: a
-JSON Schema (draft 2020-12) for every request body, TypeScript types that match
-it, and tests that prove forbidden content is rejected.
+The [Centrail](https://centrail.org) CLI owns its outbound field definitions.
+This repository mirrors its [JSON Schema](schema/wire.schema.json) and
+[synthetic examples](schema/examples.json). It also provides validators and
+TypeScript declarations for checking request bodies independently.
 
-The schema is closed (`additionalProperties: false` throughout). A key it does
-not name is not part of the contract. Prompts, completions, code, diffs, commit
-messages, file paths, working directories, tool inputs and outputs, URLs,
-hostnames and account data have no place in it, and `test/allowlist.test.js`
-proves each one is rejected.
+**Candidate status.** The local test package carries version label `0.14.0`.
+Its [file hashes](schema/source.json) identify the tested inputs. The
+published `0.14.0` predates this export. Refresh from the next approved
+package before identifying this reference as released.
+
+Request body objects reject undeclared keys. The [privacy tests](test/allowlist.test.js)
+exercise examples such as prompt, code and path fields. Transport headers can
+include other keys. A schema checks a supplied payload's shape. It cannot
+prove which payloads an executable actually sends or detect sensitive text
+in every allowed string. Use `centrail sync --dry-run` to preview local
+payloads and `centrail inspect` to check the local record of sent requests.
 
 | Body | Route | `$defs` |
 |---|---|---|
@@ -23,9 +29,10 @@ proves each one is rejected.
 
 ## Consent-gated fields
 
-A field annotated `x-capability` is sent only when two things hold: the server
-lists that capability in `GET /api/cli/capabilities`, and the user has answered
-the CLI's scope question. Until both hold, every body is the 0.5.1 shape.
+A field annotated `x-capability` requires both server support in
+`GET /api/cli/capabilities` and an answer to the CLI's scope question.
+Pass the resulting grants as `fields` to check capabilities. The CLI also
+applies local preferences such as hiding repository names.
 
 | Capability | Unlocks |
 |---|---|
@@ -33,7 +40,10 @@ the CLI's scope question. Until both hold, every body is the 0.5.1 shape.
 | `usage-extras` | event `speed`, `webSearchRequests` |
 | `patch-id` | fate `patchId`, `branchPatchId` (hashes, never the diff) |
 | `billing-route` | `billingProvider`, `serviceClass` (pi and gemini-cli only) |
-| `match` | the server attributes events itself, so the CLI sends no `attributions` |
+| `match` | with `repo`, the server matches events and the CLI sends empty `attributions` |
+| `moved-from` | previous GitHub key in `repos[].movedFrom` with a current `key` and `repo` |
+| `pr-number` | positive `fates[].pullRequest` number for shipped commits |
+| `folder-folds` | with `repo` and visible repository names, `folds[]` maps old folder identifiers to their destination |
 
 ## Use
 
@@ -47,16 +57,37 @@ validateIngestBody(body, { fields: ["repo", "match"] }); // and only granted fie
 
 The raw schema is also exported as `centrail-contract/schema.json`.
 
-## Verify
+## Refresh and verify
+
+Start with a reviewed, extracted or installed `centrail` npm package.
+Set `CLI_PACKAGE` to its directory containing `package.json` and `contract/`.
+Run the check alone to detect a difference without writing. To review a
+candidate, refresh first and inspect the complete diff.
 
 ```sh
-npm install
-npm test          # fixtures validate; forbidden content is rejected
-npm run typecheck # the types match the schema
+npm ci --ignore-scripts
+npm run reference -- --write "$CLI_PACKAGE"
+npm run reference -- --check "$CLI_PACKAGE"
+npm test
+npm run typecheck
+git status --short
+git diff -- schema
 ```
 
-`DISCREPANCIES.md` lists where the CLI's sender and the server's validator
-currently disagree, with file:line references.
+The [importer](scripts/reference.mjs) reads only package metadata and the
+named public files in `contract/`. It compares the Apache license, copies
+the schema, examples and NOTICE byte for byte, then records SHA-256 digests.
+It never executes CLI code or publishes files. Verify the package's origin
+and integrity separately. Make field changes in the CLI and regenerate this
+reference. Review permission changes, validator tests and declarations
+before publishing. See [historical differences](DISCREPANCIES.md) for how
+server compatibility differs from the outbound rules.
+
+### Local check on December 14, 2026
+
+The extracted candidate matched the recorded digests. All 129 tests and
+the declaration check passed. Removing any required grant rejected the new
+examples. A one-byte change to the example file failed the comparison.
 
 ## Versioning
 

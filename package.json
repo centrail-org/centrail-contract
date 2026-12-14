@@ -15,6 +15,7 @@
   },
   "files": ["src", "schema", "DISCREPANCIES.md"],
   "scripts": {
+    "reference": "node scripts/reference.mjs",
     "test": "node --test test/*.test.js",
     "typecheck": "tsc -p tsconfig.json"
   },

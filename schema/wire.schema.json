@@ -181,7 +181,7 @@
     },
     "ServiceClass": { "enum": ["standard", "priority", "flex", "batch", "unknown"] },
     "AttributeBody": {
-      "description": "POST /api/cli/attribute. Either an attributions call (repos + attributions) or a per-repo fates call (repos + attributions: [] + fates + facts). Counts and hashes only: no commit content.",
+      "description": "POST /api/cli/attribute. Contains attribution, commit status or folder consolidation records. Excludes commit content.",
       "type": "object",
       "additionalProperties": false,
       "required": ["repos", "attributions"],
@@ -197,16 +197,44 @@
           "maxItems": 2000,
           "items": { "$ref": "#/$defs/Fate" }
         },
-        "facts": { "x-capability": "repo", "$ref": "#/$defs/FatesFacts" }
+        "facts": { "x-capability": "repo", "$ref": "#/$defs/FatesFacts" },
+        "folds": {
+          "x-capability": "folder-folds",
+          "description": "Requires repo and folder-folds with visible repo names. Only keyed folder identifiers and the destination label are shared.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/FolderFold" }
+        }
+      }
+    },
+    "FolderFold": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "label"],
+      "properties": {
+        "from": { "type": "string", "pattern": "^dir:[a-f0-9]{16}$" },
+        "to": { "type": "string", "pattern": "^dir:[a-f0-9]{16}$" },
+        "label": { "$ref": "#/$defs/RepoLabel" }
       }
     },
     "Repo": {
       "type": "object",
+      "dependentRequired": { "movedFrom": ["key"] },
+      "dependentSchemas": {
+        "movedFrom": { "properties": { "key": { "pattern": "^github[.]com/[^/]+/[^/]+$" } } }
+      },
       "additionalProperties": false,
       "required": ["name", "totalLoc", "fileCount"],
       "properties": {
         "name": { "$ref": "#/$defs/RepoName" },
         "key": { "x-capability": "repo", "$ref": "#/$defs/RepoKey" },
+        "movedFrom": {
+          "x-capability": "moved-from",
+          "description": "Previous GitHub repository key after a rename or transfer.",
+          "$ref": "#/$defs/RepoKey",
+          "pattern": "^github[.]com/[^/]+/[^/]+$"
+        },
         "totalLoc": {
           "description": "Total line count of tracked files; null when the repo is too large to read.",
           "oneOf": [{ "$ref": "#/$defs/Count" }, { "type": "null" }]
@@ -269,7 +297,17 @@
           "x-capability": "patch-id",
           "description": "git patch-id --stable of the cumulative diff from the merge base: a hash, never the diff.",
           "$ref": "#/$defs/ObjectId"
+        },
+        "pullRequest": {
+          "x-capability": "pr-number",
+          "description": "GitHub pull request number associated with a shipped commit.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
         }
+      },
+      "dependentSchemas": {
+        "pullRequest": { "properties": { "fate": { "const": "shipped" } } }
       },
       "dependentRequired": {
         "committedAt": ["linesAdded", "linesDeleted", "filesChanged"],

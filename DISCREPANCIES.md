@@ -1,10 +1,18 @@
-# Discrepancies
+# Historical CLI and server differences
 
-Where the CLI's sender, the server's validator and `CONTRACT.md` disagree, as
-of centrail-cli `4d922ba` and centrail `b1ed718a` (both `origin/main`). Paths:
-CLI = `centrail-cli/packages/cli/src/`, server = `centrail/src/`. The schema's
-choice is stated for each one. Close an entry by fixing the side that is wrong
-and deleting it here.
+The notes below describe CLI `4d922ba` and server `b1ed718a`. Line references
+are specific to those revisions. The CLI owns the current outbound rules.
+See [the reference refresh procedure](README.md#refresh-and-verify) for
+checking a package against this mirror.
+
+The December 14 candidate adds three fields missing from the previous
+reference at `a6795d6`, covering repository moves, shipped pull request numbers and
+folder mappings. The [examples](schema/examples.json) demonstrate their
+shapes. The server remains responsible for identity checks such as ensuring
+a move has different endpoints and belongs to the sender.
+
+Historical paths are relative to `centrail-cli/packages/cli/src/` for the CLI
+and `centrail/src/` for the server.
 
 ## Posture
 
