@@ -2,7 +2,7 @@
   "name": "centrail",
   "version": "0.14.0",
   "sha256": {
-    "wire.schema.json": "c792ebe47b6cf3adfa392db2e7969c290de3e603b5d4f7811b9de4c30fae995b",
+    "wire.schema.json": "4d1cdf6ec6ebb00260babad571f16bc84fdb468b44d59f952615841d206afd06",
     "examples.json": "d54740e1e15743c6c26a8ad1a7a9af8f4950d72c3adae41fa9e5a474a7515605",
     "NOTICE": "547dd381b8c37b6082b22c015c9dc0264c919e378b86389167b62abf54091851"
   }

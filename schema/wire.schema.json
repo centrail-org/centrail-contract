@@ -215,7 +215,7 @@
       "properties": {
         "from": { "type": "string", "pattern": "^dir:[a-f0-9]{16}$" },
         "to": { "type": "string", "pattern": "^dir:[a-f0-9]{16}$" },
-        "label": { "$ref": "#/$defs/RepoLabel" }
+        "label": { "$ref": "#/$defs/RepoLabel", "pattern": "\\S" }
       }
     },
     "Repo": {
