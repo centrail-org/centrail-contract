@@ -47,15 +47,22 @@ applies local preferences such as hiding repository names.
 
 ## Use
 
+The public distribution channel is the `centrail` CLI package. Inspect
+`contract/wire.schema.json` and `contract/examples.json` inside the version
+you are evaluating. The GitHub copy records its source and hashes.
+This repository has no separate npm release. To exercise the validator
+locally, run `npm ci --ignore-scripts` in a checkout and import the module
+from the repository root.
+
 ```js
-import { validateIngestBody, schema } from "centrail-contract";
+import { validateIngestBody, schema } from "./src/index.js";
 
 validateIngestBody(body);                                // shape only
 validateIngestBody(body, { fields: ["repo", "match"] }); // and only granted fields
 // → { valid: true } | { valid: false, errors: [...] }
 ```
 
-The raw schema is also exported as `centrail-contract/schema.json`.
+The [raw schema](schema/wire.schema.json) can also be read without running code.
 
 ## Refresh and verify
 
@@ -80,7 +87,7 @@ the schema, examples and NOTICE byte for byte, then records SHA-256 digests.
 It never executes CLI code or publishes files. Verify the package's origin
 and integrity separately. Make field changes in the CLI and regenerate this
 reference. Review permission changes, validator tests and declarations
-before publishing. See [historical differences](DISCREPANCIES.md) for how
+before merging a reference refresh. See [historical differences](DISCREPANCIES.md) for how
 server compatibility differs from the outbound rules.
 
 ### Local check on December 14, 2026
@@ -91,10 +98,12 @@ examples. A one-byte change to the example file failed the comparison.
 
 ## Versioning
 
-The package follows semver. Adding a field is a minor version. Removing a
-field, or tightening one, is a major version. A tightening is any change that
-rejects a body the previous version accepted. The `centrail-wire` header (`1`)
-is separate: it changes only when the payload breaks for servers.
+Match a reference to the exact CLI release and its file hashes. The
+`centrail-wire` header (`1`) changes only for breaking wire changes.
+Review field additions for consent and server compatibility. Treat a
+tightening that rejects previously valid requests as a compatibility
+change. The local validator package is marked private to prevent a separate
+npm publication. Its sources and license remain public.
 
 ## License
 
