@@ -1,0 +1,8 @@
+Centrail CLI wire reference
+
+The files in this directory are distributed under the Apache License 2.0.
+The CLI application has its own separate license.
+
+The schema is based on centrail-org/centrail-contract at a6795d60c085bfaaab1ce380f9d95e89fbfa1358.
+This revision adds repository moves, shipped pull request numbers and folder mappings.
+Examples are synthetic. No customer records are included.

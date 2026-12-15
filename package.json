@@ -1,7 +1,8 @@
 {
   "name": "centrail-contract",
+  "private": true,
   "version": "0.1.0",
-  "description": "The complete wire contract of the Centrail CLI: JSON Schema for every request body it may send, the never-uploaded allowlist tests, and TypeScript types.",
+  "description": "Local checks and a generated reference for the public wire schema bundled with the Centrail CLI.",
   "license": "Apache-2.0",
   "type": "module",
   "engines": { "node": ">=22" },
@@ -15,6 +16,7 @@
   },
   "files": ["src", "schema", "DISCREPANCIES.md"],
   "scripts": {
+    "reference": "node scripts/reference.mjs",
     "test": "node --test test/*.test.js",
     "typecheck": "tsc -p tsconfig.json"
   },

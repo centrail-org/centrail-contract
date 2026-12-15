@@ -39,14 +39,15 @@ describe("the field groups match the CLI's pinned key sets", () => {
     assert.deepEqual(gated("Fate", "patch-id"), [...PATCH_KEYS].sort());
   });
   it("attribute route: repo keys and the facts envelope need repo", () => {
-    assert.deepEqual(CAPABILITY_FIELDS.Repo, { key: "repo" });
+    assert.deepEqual(CAPABILITY_FIELDS.Repo, { key: "repo", movedFrom: "moved-from" });
     assert.deepEqual(CAPABILITY_FIELDS.Attribution, { repoKey: "repo" });
-    assert.deepEqual(CAPABILITY_FIELDS.AttributeBody, { facts: "repo" });
+    assert.deepEqual(CAPABILITY_FIELDS.AttributeBody, { facts: "repo", folds: "folder-folds" });
+    assert.deepEqual(gated("Fate", "pr-number"), ["pullRequest"]);
   });
-  it("every gate names a known capability", () => {
-    for (const gates of Object.values(CAPABILITY_FIELDS)) {
-      for (const cap of Object.values(gates)) assert.ok(CAPABILITIES.includes(cap), cap);
-    }
+  it("exposes each annotated gate once and preserves match", () => {
+    assert.deepEqual([...CAPABILITIES].sort(), [
+      "billing-route", "folder-folds", "match", "moved-from", "patch-id", "pr-number", "repo", "usage-extras",
+    ]);
   });
 });
 

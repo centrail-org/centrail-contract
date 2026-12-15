@@ -15,9 +15,6 @@ const compiled = (name) => {
   return fn;
 };
 
-/** Every capability a field can be gated on, in the order the server lists them. */
-export const CAPABILITIES = Object.freeze(["repo", "match", "usage-extras", "patch-id", "billing-route"]);
-
 // { DefName: { property: capability } }, read from the schema's x-capability
 // annotations so the gate list cannot drift from the schema.
 export const CAPABILITY_FIELDS = Object.freeze(
@@ -36,6 +33,12 @@ export const CAPABILITY_FIELDS = Object.freeze(
       .filter(([, gates]) => Object.keys(gates).length > 0),
   ),
 );
+
+// "match" suppresses client-side attributions and has no field of its own.
+// Keep the original export order for existing consumers, then append new gates.
+const capabilities = new Set(["match", ...Object.values(CAPABILITY_FIELDS).flatMap(Object.values)]);
+const legacy = ["repo", "match", "usage-extras", "patch-id", "billing-route"].filter((cap) => capabilities.delete(cap));
+export const CAPABILITIES = Object.freeze([...legacy, ...capabilities]);
 
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 
@@ -80,6 +83,10 @@ export const validateAttributeBody = run("AttributeBody", (body, granted, out) =
   eachItem(body.repos, "Repo", "/repos", granted, out);
   eachItem(body.attributions, "Attribution", "/attributions", granted, out);
   eachItem(body.fates, "Fate", "/fates", granted, out);
+  // A folder fold discloses repository identity even without a repos[] row.
+  if (Object.hasOwn(body, "folds") && !granted.has("repo")) {
+    out.push('/folds requires capability "repo"');
+  }
   // A server that matches attributes events itself: the CLI sends none.
   if (granted.has("repo") && granted.has("match") && body.attributions.length > 0) {
     out.push(`/attributions must be empty when the server lists "repo" and "match"`);

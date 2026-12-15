@@ -1,0 +1,35 @@
+{
+  "attribute": {
+    "repos": [
+      {
+        "name": "sample",
+        "key": "github.com/example/sample",
+        "movedFrom": "github.com/example/before",
+        "fileCount": 1,
+        "totalLoc": 30
+      }
+    ],
+    "attributions": [],
+    "fates": [
+      {
+        "repoName": "sample",
+        "repoKey": "github.com/example/sample",
+        "branch": "main",
+        "commitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fate": "shipped",
+        "pullRequest": 42
+      }
+    ]
+  },
+  "folderFolds": {
+    "repos": [],
+    "attributions": [],
+    "folds": [
+      {
+        "from": "dir:1111111111111111",
+        "to": "dir:2222222222222222",
+        "label": "sample"
+      }
+    ]
+  }
+}
