@@ -93,6 +93,17 @@ export const validateAttributeBody = run("AttributeBody", (body, granted, out) =
   }
 });
 
+/**
+ * Validate a POST /api/cli/replays body; `fields` as for validateIngestBody.
+ * The whole route needs both "repo" and "device-replay-v1": a CLI never
+ * sends it to a server that did not list them.
+ */
+export const validateReplayBody = run("ReplayBody", (_body, granted, out) => {
+  for (const capability of ["repo", "device-replay-v1"]) {
+    if (!granted.has(capability)) out.push(`/ requires capability "${capability}"`);
+  }
+});
+
 export const validatePairBody = run("PairBody");
 export const validatePairPollBody = run("PairPollBody");
 export const validateImportBody = run("ImportBody");

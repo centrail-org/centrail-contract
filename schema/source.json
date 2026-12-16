@@ -1,13 +1,13 @@
 {
   "generatedBy": "scripts/sync-from-cli.mjs",
   "name": "centrail",
-  "version": "0.14.1",
+  "version": "0.14.2",
   "tarball": {
-    "integrity": "sha512-cVDL81K7K6Y81hRBD4RckrC9y8/ZDGO7Ya2qm2H3lwL0ocTqQInLVMwZVqzJUSDUUhGJegHtDqOlRfHB5wfrOw==",
-    "sha256": "144b0ff3629a5002638ec14f1bde2012618963a22091e9102fbd431a7f6ab94e"
+    "integrity": "sha512-D7P4+CHElLIOoYMjpUk00t2NEdbiA7IQbIf86kMinrzu/Ki/lxvxlp7i/1t3V6kiFsU1MP7Ta+vcu8ISq34RiA==",
+    "sha256": "8b6f81c2600b1c1690fda0cdb63af130a599062ed6490829ee65c7f3ae7b758c"
   },
   "sha256": {
-    "wire.schema.json": "4d1cdf6ec6ebb00260babad571f16bc84fdb468b44d59f952615841d206afd06",
+    "wire.schema.json": "0eb3c25a806f2cfd4ecc16626b2ef5bbbd8a0ac518ef555791427e5f54aeb76b",
     "examples.json": "d54740e1e15743c6c26a8ad1a7a9af8f4950d72c3adae41fa9e5a474a7515605",
     "NOTICE": "547dd381b8c37b6082b22c015c9dc0264c919e378b86389167b62abf54091851"
   }

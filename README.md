@@ -9,7 +9,7 @@ TypeScript declarations for checking request bodies independently.
 [`scripts/sync-from-cli.mjs`](scripts/sync-from-cli.mjs). Nobody edits it by
 hand; CI fails if it differs from what the script generates. This reference
 matches the public files bundled with
-[centrail@0.14.1](https://www.npmjs.com/package/centrail/v/0.14.1).
+[centrail@0.14.2](https://www.npmjs.com/package/centrail/v/0.14.2).
 [`schema/source.json`](schema/source.json) records the version, the tarball's
 npm integrity and the SHA-256 of every generated file.
 The [transparency center](https://centrail.org/docs/transparency) explains

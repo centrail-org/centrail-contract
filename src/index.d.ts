@@ -165,6 +165,7 @@ export declare const CAPABILITY_FIELDS: Readonly<Record<string, Readonly<Record<
 
 export declare function validateIngestBody(body: unknown, opts?: ValidateOptions): ValidationResult;
 export declare function validateAttributeBody(body: unknown, opts?: ValidateOptions): ValidationResult;
+export declare function validateReplayBody(body: unknown, opts?: ValidateOptions): ValidationResult;
 export declare function validatePairBody(body: unknown): ValidationResult;
 export declare function validatePairPollBody(body: unknown): ValidationResult;
 export declare function validateImportBody(body: unknown): ValidationResult;
