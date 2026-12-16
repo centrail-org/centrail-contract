@@ -277,8 +277,8 @@
         },
         "committedAt": {
           "x-capability": "repo",
-          "description": "ISO instant; empty (with zero counts) when the CLI does not know the commit's facts.",
-          "oneOf": [{ "$ref": "#/$defs/IsoInstant" }, { "const": "" }]
+          "description": "ISO instant. With the three counts, all or none: absent when the CLI does not know the commit's facts.",
+          "$ref": "#/$defs/IsoInstant"
         },
         "linesAdded": { "x-capability": "repo", "$ref": "#/$defs/Count" },
         "linesDeleted": { "x-capability": "repo", "$ref": "#/$defs/Count" },
@@ -369,6 +369,40 @@
             }
           }
         }
+      }
+    },
+    "ReplayBody": {
+      "x-capability": "device-replay-v1",
+      "description": "POST /api/cli/replays, sent after a harness's usage batches only when the server lists both repo and device-replay-v1. Names a historical usage event and a later local copy of it by hashed IDs and the copied token counts; no transcript, prompt, path, model or message content. Both events cleared repository scope. The server also requires original.at < copy.at, a positive total and each copy hash once per body.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "harness", "pairs"],
+      "properties": {
+        "version": { "const": 1 },
+        "harness": { "enum": ["codex", "claude-code"] },
+        "pairs": { "type": "array", "minItems": 1, "maxItems": 250, "items": { "$ref": "#/$defs/ReplayPair" } }
+      }
+    },
+    "ReplayPair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["original", "copy", "input", "output", "cacheRead", "cacheCreation"],
+      "properties": {
+        "original": { "$ref": "#/$defs/ReplayRef" },
+        "copy": { "$ref": "#/$defs/ReplayRef" },
+        "input": { "$ref": "#/$defs/TokenCount" },
+        "output": { "$ref": "#/$defs/TokenCount" },
+        "cacheRead": { "$ref": "#/$defs/TokenCount" },
+        "cacheCreation": { "$ref": "#/$defs/TokenCount" }
+      }
+    },
+    "ReplayRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["idHash", "at"],
+      "properties": {
+        "idHash": { "description": "Lowercase SHA-256 hex of the event's wire externalId.", "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "at": { "description": "The event's occurredAt, UTC with milliseconds.", "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$" }
       }
     },
     "RequestHeaders": {

@@ -27,7 +27,7 @@ describe("the schema", () => {
     }
   });
   it("declares every request body the CLI sends", () => {
-    for (const def of ["IngestBody", "AttributeBody", "PairBody", "PairPollBody", "ImportBody", "RequestHeaders"]) {
+    for (const def of ["IngestBody", "AttributeBody", "PairBody", "PairPollBody", "ImportBody", "ReplayBody", "RequestHeaders"]) {
       assert.ok(schema.$defs[def], def);
     }
   });
