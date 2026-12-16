@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { readFileSync, copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -8,6 +8,12 @@ import { fileURLToPath } from "node:url";
 import examples from "../schema/examples.json" with { type: "json" };
 import manifest from "../schema/source.json" with { type: "json" };
 import { validateAttributeBody } from "../src/index.js";
+
+test("the public guide identifies the exact CLI version in the mirror", () => {
+  const guide = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  const published = `[centrail@${manifest.version}](https://www.npmjs.com/package/centrail/v/${manifest.version})`;
+  assert.ok(guide.includes(published), `Update README.md to link ${published}`);
+});
 
 test("the installed package check requires byte-identical public files", (t) => {
   const root = mkdtempSync(join(tmpdir(), "centrail-reference-"));

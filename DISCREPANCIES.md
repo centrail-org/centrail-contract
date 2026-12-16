@@ -5,7 +5,7 @@ are specific to those revisions. The CLI owns the current outbound rules.
 See [the reference refresh procedure](README.md#refresh-and-verify) for
 checking a package against this mirror.
 
-The December 14 candidate adds three fields missing from the previous
+The published CLI reference adds three fields missing from the previous
 reference at `a6795d6`, covering repository moves, shipped pull request numbers and
 folder mappings. The [examples](schema/examples.json) demonstrate their
 shapes. The server remains responsible for identity checks such as ensuring

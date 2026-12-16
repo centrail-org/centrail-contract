@@ -5,10 +5,11 @@ This repository mirrors its [JSON Schema](schema/wire.schema.json) and
 [synthetic examples](schema/examples.json). It also provides validators and
 TypeScript declarations for checking request bodies independently.
 
-**Candidate status.** The local test package carries version label `0.14.0`.
-Its [file hashes](schema/source.json) identify the tested inputs. The
-published `0.14.0` predates this export. Refresh from the next approved
-package before identifying this reference as released.
+This reference matches the public files bundled with
+[centrail@0.14.1](https://www.npmjs.com/package/centrail/v/0.14.1).
+Check the [file hashes](schema/source.json) when comparing versions.
+The [transparency center](https://centrail.org/docs/transparency) explains
+the data fields and calculations.
 
 Request body objects reject undeclared keys. The [privacy tests](test/allowlist.test.js)
 exercise examples such as prompt, code and path fields. Transport headers can
@@ -90,11 +91,11 @@ reference. Review permission changes, validator tests and declarations
 before merging a reference refresh. See [historical differences](DISCREPANCIES.md) for how
 server compatibility differs from the outbound rules.
 
-### Local check on December 14, 2026
+### Verification of the published package
 
-The extracted candidate matched the recorded digests. All 129 tests and
-the declaration check passed. Removing any required grant rejected the new
-examples. A one-byte change to the example file failed the comparison.
+On December 15, 2026 we checked the archive against the npm registry's
+SHA-512 integrity value. The schema, examples, notice and license matched
+the mirror byte for byte. Only the recorded CLI version changed.
 
 ## Versioning
 
