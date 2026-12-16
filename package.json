@@ -14,9 +14,9 @@
     "./schema.json": "./schema/wire.schema.json",
     "./package.json": "./package.json"
   },
-  "files": ["src", "schema", "DISCREPANCIES.md"],
+  "files": ["src", "schema"],
   "scripts": {
-    "reference": "node scripts/reference.mjs",
+    "sync": "node scripts/sync-from-cli.mjs",
     "test": "node --test test/*.test.js",
     "typecheck": "tsc -p tsconfig.json"
   },

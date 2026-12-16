@@ -1,6 +1,11 @@
 {
+  "generatedBy": "scripts/sync-from-cli.mjs",
   "name": "centrail",
   "version": "0.14.1",
+  "tarball": {
+    "integrity": "sha512-cVDL81K7K6Y81hRBD4RckrC9y8/ZDGO7Ya2qm2H3lwL0ocTqQInLVMwZVqzJUSDUUhGJegHtDqOlRfHB5wfrOw==",
+    "sha256": "144b0ff3629a5002638ec14f1bde2012618963a22091e9102fbd431a7f6ab94e"
+  },
   "sha256": {
     "wire.schema.json": "4d1cdf6ec6ebb00260babad571f16bc84fdb468b44d59f952615841d206afd06",
     "examples.json": "d54740e1e15743c6c26a8ad1a7a9af8f4950d72c3adae41fa9e5a474a7515605",

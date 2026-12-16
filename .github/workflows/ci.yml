@@ -19,5 +19,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci --ignore-scripts
+      # schema/ is generated: it must equal what the recorded CLI release produces.
+      - run: npm run sync -- --check
       - run: npm run typecheck
       - run: npm test

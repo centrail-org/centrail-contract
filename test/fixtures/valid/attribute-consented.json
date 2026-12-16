@@ -9,11 +9,7 @@
         "commitSha": "1111111111111111111111111111111111111111",
         "branch": null,
         "fate": "shipped",
-        "mergedAs": "2222222222222222222222222222222222222222",
-        "committedAt": "",
-        "linesAdded": 0,
-        "linesDeleted": 0,
-        "filesChanged": 0
+        "mergedAs": "2222222222222222222222222222222222222222"
       }
     ],
     "facts": { "machineId": "fc2aee07-3b90-46ce-97de-0517f3931f4f", "complete": false }
